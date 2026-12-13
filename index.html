@@ -15,7 +15,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sherwin-jeffina.vercel.app/share.jpg">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');
+/* every visit starts from the glitter: no remembered scroll position, no page restored from the back/forward cache,
+   and a guest who leaves for more than a few seconds comes back to the beginning */
+(function(){try{history.scrollRestoration='manual'}catch(_){}
+  addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+  var away=0;document.addEventListener('visibilitychange',function(){
+    if(document.hidden)away=Date.now();else if(away&&Date.now()-away>8000){away=0;location.reload()}});
+  addEventListener('load',function(){scrollTo(0,0)})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="curtain-l.jpg">
