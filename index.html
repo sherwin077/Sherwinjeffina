@@ -10,16 +10,16 @@
 <meta property="og:url" content="https://sherwin-jeffina.vercel.app/">
 <meta property="og:title" content="Sherwin &amp; Jeffina · 31 January 2027">
 <meta property="og:description" content="You are invited to our wedding at Sacred Heart Cathedral, Thoothukudi. Tap to open, and brush the glitter away ✨">
-<meta property="og:image" content="https://sherwin-jeffina.vercel.app/img/share.jpg">
+<meta property="og:image" content="https://sherwin-jeffina.vercel.app/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sherwin-jeffina.vercel.app/img/share.jpg">
+<meta name="twitter:image" content="https://sherwin-jeffina.vercel.app/share.jpg">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/curtain-l.jpg">
-<link rel="preload" as="image" href="img/curtain-r.jpg">
+<link rel="preload" as="image" href="curtain-l.jpg">
+<link rel="preload" as="image" href="curtain-r.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 <style>
 /* Layout: a theatre. Glitter is brushed away, velvet curtains part onto a spotlit stage, then the programme unfolds down one centred column. Single deliberate dark theme. */
@@ -47,14 +47,14 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden;height:100%}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
-  linear-gradient(180deg,rgba(10,3,5,.78),rgba(10,3,5,.7) 40%,rgba(10,3,5,.86)),url(img/silk.jpg) center/cover no-repeat,#12040A}
+  linear-gradient(180deg,rgba(10,3,5,.78),rgba(10,3,5,.7) 40%,rgba(10,3,5,.86)),url(silk.jpg) center/cover no-repeat,#12040A}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
 
 /* ============ GATE: glitter over closed curtains ============ */
 #gate{position:fixed;inset:0;z-index:50;overflow:hidden;background:#050102;transition:background 1.2s ease}
 .curtain{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 2.6s var(--ease-io);will-change:transform}
-.curtain.l{left:0;transform-origin:left center;background:#4A0712 url(img/curtain-l.jpg) right center/cover no-repeat;box-shadow:inset -30px 0 40px -20px rgba(0,0,0,.7)}
-.curtain.r{right:0;transform-origin:right center;background:#4A0712 url(img/curtain-r.jpg) left center/cover no-repeat;box-shadow:inset 30px 0 40px -20px rgba(0,0,0,.7)}
+.curtain.l{left:0;transform-origin:left center;background:#4A0712 url(curtain-l.jpg) right center/cover no-repeat;box-shadow:inset -30px 0 40px -20px rgba(0,0,0,.7)}
+.curtain.r{right:0;transform-origin:right center;background:#4A0712 url(curtain-r.jpg) left center/cover no-repeat;box-shadow:inset 30px 0 40px -20px rgba(0,0,0,.7)}
 #gate.open .curtain.l{transform:translateX(-88%) scaleX(.72)}
 #gate.open .curtain.r{transform:translateX(88%) scaleX(.72)}
 .stagelight{position:absolute;inset:0;background:radial-gradient(ellipse 36% 60% at 50% 55%,#FFF4DC 0%,rgba(255,214,150,.85) 28%,rgba(216,120,90,.25) 55%,rgba(0,0,0,0) 75%);opacity:0;transition:opacity 1.6s ease .5s}
@@ -467,7 +467,7 @@ html:not(.js) .nm.seq,html:not(.js) .amp.seq{-webkit-mask-image:none;mask-image:
     <!-- STAGE -->
     <section class="hero">
       <div class="stage">
-        <video class="stage-photo" id="dance" src="img/couple.mp4" poster="img/stage.jpg" width="720" height="1288" muted loop playsinline preload="auto" aria-label="A bride and groom turning in a slow waltz in a golden spotlight on a dark stage, framed by red velvet curtains"></video>
+        <video class="stage-photo" id="dance" src="couple.mp4" poster="stage.jpg" width="720" height="1288" muted loop playsinline preload="auto" aria-label="A bride and groom turning in a slow waltz in a golden spotlight on a dark stage, framed by red velvet curtains"></video>
         <div class="stage-dim" aria-hidden="true"></div>
         <div class="stage-beam" aria-hidden="true"></div>
         <div class="stage-pool" aria-hidden="true"></div>
@@ -553,7 +553,7 @@ html:not(.js) .nm.seq,html:not(.js) .amp.seq{-webkit-mask-image:none;mask-image:
     <!-- VENUES -->
     <section>
       <h2 class="reveal">Venues</h2>
-      <figure class="arch-fig reveal"><div class="arch"><img src="img/venue.jpg" width="900" height="1200" alt="Inside Sacred Heart Cathedral, Thoothukudi: the gilded altar with the Sacred Heart of Jesus between Mary and Joseph, above rows of wooden pews" loading="lazy" decoding="async"></div></figure>
+      <figure class="arch-fig reveal"><div class="arch"><img src="venue.jpg" width="900" height="1200" alt="Inside Sacred Heart Cathedral, Thoothukudi: the gilded altar with the Sacred Heart of Jesus between Mary and Joseph, above rows of wooden pews" loading="lazy" decoding="async"></div></figure>
       <div class="events">
         <article class="event reveal">
           <p class="when">10:30 in the morning</p>
@@ -723,7 +723,7 @@ document.addEventListener('visibilitychange',()=>{if(!fxOn)return;if(document.hi
 
 /* ---------- music: the couple's song, a cut of Love Story from the soft intro to the end of the first chorus.
    The intro plays over the stars and the build arrives as the curtains part; at the end it fades and loops back. ---------- */
-const song=new Audio('img/love-story.mp3');song.loop=true;song.preload='auto';
+const song=new Audio('love-story.mp3');song.loop=true;song.preload='auto';
 const SONG_VOL=.85;
 let musicOn=false,fadeRaf=0;
 function fadeTo(v,ms,done){cancelAnimationFrame(fadeRaf);const v0=song.volume,t0=performance.now();
@@ -743,8 +743,12 @@ function setMusicBtn(){mbtn.classList.toggle('on',musicOn);mbtn.classList.toggle
 let wantSound=true;try{wantSound=localStorage.getItem('sj-sound')!=='off'}catch(_){}
 function saveSound(){try{localStorage.setItem('sj-sound',wantSound?'on':'off')}catch(_){}}
 mbtn.addEventListener('click',e=>{e.stopPropagation();wantSound=!wantSound;saveSound();if(wantSound)startMusic();else stopMusic();setMusicBtn()});
-function wakeSound(e){if(e&&e.target&&e.target.closest&&e.target.closest('#music'))return;removeEventListener('pointerdown',wakeSound,true);removeEventListener('keydown',wakeSound,true);if(wantSound&&song.paused)startMusic()}
-addEventListener('pointerdown',wakeSound,true);addEventListener('keydown',wakeSound,true);
+/* iPhones only count a finished tap (touchend / click) as permission to play sound, not the moment a finger lands,
+   so the song is tried on every kind of touch until it is actually playing, then the listeners step aside. */
+const WAKE=['pointerdown','pointerup','touchend','click','keydown'];
+function wakeSound(e){if(e&&e.target&&e.target.closest&&e.target.closest('#music'))return;if(wantSound&&song.paused)startMusic()}
+WAKE.forEach(t=>addEventListener(t,wakeSound,{capture:true,passive:true}));
+song.addEventListener('playing',()=>WAKE.forEach(t=>removeEventListener(t,wakeSound,{capture:true})));
 setMusicBtn();
 if(wantSound&&!reduce){try{song.volume=0}catch(_){}const tryPlay=song.play();if(tryPlay&&tryPlay.then)tryPlay.then(()=>{musicOn=true;setMusicBtn();fadeTo(SONG_VOL,1500)}).catch(()=>{})}
 
