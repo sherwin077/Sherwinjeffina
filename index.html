@@ -474,7 +474,7 @@ html:not(.js) .nm.seq,html:not(.js) .amp.seq{-webkit-mask-image:none;mask-image:
     <!-- STAGE -->
     <section class="hero">
       <div class="stage">
-        <video class="stage-photo" id="dance" src="couple.mp4" poster="stage.jpg" width="720" height="1288" muted loop playsinline preload="auto" aria-label="A bride and groom turning in a slow waltz in a golden spotlight on a dark stage, framed by red velvet curtains"></video>
+        <video class="stage-photo" id="dance" src="couple.mp4" poster="stage.jpg" width="720" height="1288" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-label="A bride and groom turning in a slow waltz in a golden spotlight on a dark stage, framed by red velvet curtains"></video>
         <div class="stage-dim" aria-hidden="true"></div>
         <div class="stage-beam" aria-hidden="true"></div>
         <div class="stage-pool" aria-hidden="true"></div>
@@ -1063,9 +1063,16 @@ if(reduce)stg.classList.add('lit');
 
 /* ---------- the couple dances: the loop plays while the stage is on screen ---------- */
 const dance=document.getElementById('dance');
-function playDance(){if(reduce)return;const p=dance.play();if(p&&p.catch)p.catch(()=>{})}
-if('IntersectionObserver' in window){new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!document.hidden)playDance();else dance.pause()}}).observe(dance)}else playDance();
-document.addEventListener('visibilitychange',()=>{if(document.hidden)dance.pause()});
+/* The waltz is the heart of the stage, so it plays for everyone (it is a slow, gentle turn). iPhones in Low Power Mode
+   refuse to start a video on their own; then it starts on the guest's next tap or swipe instead. */
+let danceSeen=false;
+function playDance(){dance.muted=true;const p=dance.play();if(p&&p.catch)p.catch(()=>armDance())}
+const DWAKE=['touchend','click','pointerup','keydown','scroll'];
+function danceWake(){if(danceSeen&&dance.paused&&!document.hidden)playDance()}
+function armDance(){DWAKE.forEach(t=>addEventListener(t,danceWake,{capture:true,passive:true}))}
+dance.addEventListener('playing',()=>DWAKE.forEach(t=>removeEventListener(t,danceWake,{capture:true})));
+if('IntersectionObserver' in window){new IntersectionObserver(es=>{for(const e of es){danceSeen=e.isIntersecting;if(e.isIntersecting&&!document.hidden)playDance();else dance.pause()}}).observe(dance)}else{danceSeen=true;playDance()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)dance.pause();else if(danceSeen)playDance()});
 
 /* ---------- scroll cue: shown after the names and date have appeared, gone after the first scroll ---------- */
 const hint=document.getElementById('scrollhint');let hintDone=false;
